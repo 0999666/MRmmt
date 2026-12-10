@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MR CRAFT | گیمینگ و محتوا</title>
+<style>
+/* ================= استایل‌ها (CSS) ================= */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Tahoma,sans-serif;background:#050914;color:#fff;overflow-x:hidden}
+
+/* 🌌 بک‌گراند متحرک */
+.stars{position:fixed;inset:0;z-index:-2;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:50px 50px;opacity:.15;animation:moveStars 60s linear infinite}
+@keyframes moveStars{to{transform:translateY(50px)}}
+.glow{position:fixed;border-radius:50%;filter:blur(120px);z-index:-1;opacity:.5}
+.glow1{width:400px;height:400px;background:#1d5cff;top:-100px;right:-100px;animation:float 12s ease-in-out infinite}
+.glow2{width:350px;height:350px;background:#00c8ff;bottom:-100px;left:-100px;animation:float 15s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translate(40px,40px)}}
+
+/* 🎬 لودینگ سینمایی */
+#loader{position:fixed;inset:0;z-index:9999;background:#050914;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity .8s}
+#loader.hide{opacity:0;pointer-events:none}
+.loader-logo-wrap{transform:scale(0.6);animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(0.65)}}
+.loader-bar{width:220px;height:4px;background:#1a2b45;border-radius:4px;margin:20px 0;overflow:hidden}
+.loader-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#178dff,#6ecbff);animation:load 2s forwards}
+@keyframes load{to{width:100%}}
+
+/* 🎨 لوگوی CSS / SVG */
+.logo-container{position:relative;width:180px;height:180px;display:flex;justify-content:center;align-items:center;filter:drop-shadow(0 0 20px #178dff)}
+.logo-container svg{width:100%;height:100%;animation:float 4s ease-in-out infinite}
+.hero-logo-big{width:220px;height:220px;margin-bottom:15px}
+.logo-text-top{font-family:'Arial Black',sans-serif;font-size:32px;fill:#e0f2fe;stroke:#178dff;stroke-width:1px;letter-spacing:2px}
+.logo-text-bottom{font-family:'Arial Black',sans-serif;font-size:26px;fill:#6ecbff;filter:drop-shadow(0 0 5px #178dff)}
+.crown-glow{fill:#ffd700;filter:drop-shadow(0 0 10px #ffd700);animation:glowText 2s infinite alternate}
+
+/* 🎵 موزیک */
+#musicBtn{position:fixed;bottom:20px;left:20px;z-index:1000;width:50px;height:50px;border-radius:50%;background:#178dff;color:#fff;border:none;font-size:20px;cursor:pointer;box-shadow:0 0 20px #178dff88;transition:.3s}
+#musicBtn.playing{background:#00c853;animation:pulse 1s infinite}
+
+/* 📢 نوار اخبار */
+.newsbar{position:fixed;top:0;width:100%;z-index:100;background:#0d57b6;padding:8px;overflow:hidden;white-space:nowrap}
+.newsbar span{display:inline-block;padding-left:100%;animation:marq 25s linear infinite}
+@keyframes marq{to{transform:translateX(-140%)}}
+
+/* 🏠 هدر */
+header{position:fixed;top:35px;width:100%;z-index:99;display:flex;justify-content:space-between;align-items:center;padding:10px 25px;background:#08121fcc;backdrop-filter:blur(10px)}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:bold;color:#6ecbff;text-shadow:0 0 15px #39f}
+.logo svg{width:50px;height:50px;filter:drop-shadow(0 0 8px #178dff)}
+nav{display:flex;gap:8px}
+nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px;transition:.3s}
+nav a:hover{background:#178dff33;color:#6ecbff}
+#menuBtn{display:none;background:none;border:none;color:#fff;font-size:26px;cursor:pointer}
+
+/* 🏠 هیرو */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:130px 20px 60px}
+.hero h1{font-size:65px;margin:0;color:#7ad5ff;text-shadow:0 0 25px #39f,0 0 50px #178dff88;animation:glowText 3s ease-in-out infinite alternate}
+@keyframes glowText{to{text-shadow:0 0 40px #39f,0 0 80px #178dff}}
+.sub{font-size:18px;color:#9dc4e0;margin:15px 0 30px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+
+/* دکمه‌ها */
+.btn{display:inline-block;padding:12px 25px;border-radius:12px;background:#178dff;color:#fff;text-decoration:none;font-weight:bold;transition:.3s;box-shadow:0 4px 20px #178dff55; cursor:pointer; border:none; font-family:inherit; font-size:16px;}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px #178dff88}
+.btn.ghost{background:transparent;border:2px solid #178dff}
+
+/* بخش‌ها */
+section{padding:70px 20px;max-width:1100px;margin:auto}
+h2{font-size:32px;margin-bottom:25px;color:#6ecbff;text-align:center}
+
+/* کارت‌ها */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#101b30;border:1px solid #2d7fff;border-radius:18px;padding:22px;transition:.3s;text-align:center;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center; cursor:pointer;}
+.card:hover{transform:translateY(-8px);box-shadow:0 0 25px #2d7fff88;border-color:#6ecbff}
+.card.big{text-align:right;line-height:1.9; display:block; padding:30px; cursor:default;}
+.card ul{margin:10px 20px;line-height:2}
+.card.top1{border-color:#ffd700;box-shadow:0 0 25px #ffd70055}
+.card.top2{border-color:#c0c0c0}
+.card.top3{border-color:#cd7f32}
+.card .avatar{font-size:40px;margin-bottom:10px}
+
+/* 🛒 بخش فروشگاه */
+.shop-card{cursor:not-allowed; opacity:0.85;}
+.shop-card h3{margin-bottom:10px; color:#fff;}
+.soon-badge{
+  background:#ff3b30; color:#fff; padding:6px 14px; border-radius:20px;
+  font-size:13px; font-weight:bold; display:inline-block; margin-top:10px;
+}
+
+/* 🎥 ویدیو */
+.video-box{min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(135deg, #0d1b2a, #101b30); border:1px solid #2d7fff; text-align:center;}
+.video-box h3{margin-bottom:15px; font-size:22px; color:#6ecbff;}
+.video-box p{margin-bottom:20px; color:#9dc4e0;}
+
+/* 🌐 دکمه‌های لینک (شبکه‌ها و پشتیبانی) */
+.link-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 100%; height: 100%; padding: 25px; background: transparent;
+  border: none; outline: none; color: #fff; font-family: inherit; cursor: pointer;
+}
+.link-btn:hover { background: rgba(23, 141, 255, 0.15); }
+.icon-svg { width: 50px; height: 50px; margin-bottom: 15px; }
+.link-btn h3 { font-size: 18px; margin: 0; color: #fff; }
+.link-btn:hover h3 { color: #6ecbff; }
+
+footer{text-align:center;padding:40px 20px;background:#08121f;color:#7a9dc0;margin-top:40px}
+
+/* 📱 موبایل */
+@media(max-width:768px){
+  header{top:33px;padding:10px 15px}
+  #menuBtn{display:block}
+  nav{position:absolute;top:100%;right:0;flex-direction:column;width:100%;background:#08121fee;backdrop-filter:blur(10px);padding:15px;max-height:0;overflow:hidden;transition:max-height .4s}
+  nav.open{max-height:500px}
+  nav a{padding:12px}
+  .hero h1{font-size:42px}
+  .sub{font-size:14px}
+  h2{font-size:24px}
+  section{padding:50px 15px}
+  .hero-logo-big{width:160px;height:160px}
+  .logo-container{width:150px;height:150px}
+}
+</style>
+</head>
+<body>
+
+<!-- 🎬 لودینگ -->
+<div id="loader">
+  <div class="loader-logo-wrap">
+    <svg class="logo-container" viewBox="0 0 200 200">
+      <path class="crown-glow" d="M 60 70 L 80 40 L 100 60 L 120 40 L 140 70 Z" />
+      <path d="M 100 20 L 180 60 L 180 140 L 100 190 L 20 140 L 20 60 Z" fill="none" stroke="#178dff" stroke-width="4" filter="drop-shadow(0 0 10px #178dff)"/>
+      <text x="100" y="105" text-anchor="middle" class="logo-text-top">MR</text>
+      <text x="100" y="140" text-anchor="middle" class="logo-text-bottom">CRAFT</text>
+    </svg>
+  </div>
+  <div class="loader-bar"><span></span></div>
+  <p>در حال بارگذاری...</p>
+</div>
+
+<!-- 🌌 بک‌گراند متحرک -->
+<div class="stars"></div>
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<!-- 🎵 موزیک -->
+<button id="musicBtn" title="پخش موزیک">🎵</button>
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 📢 نوار اخبار -->
+<div class="newsbar">
+  <span>🔥 ویدیوی جدید به‌زودی منتشر می‌شود | 🛒 فروشگاه در حال تکمیل است | 🏆 عضوگیری کلن Dream League 2027 آغاز شد | 🤝 واسطه‌گری روبیکا فعال است</span>
+</div>
+
+<!-- 🏠 هدر -->
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 200 200">
+      <path class="crown-glow" d="M 60 70 L 80 40 L 100 60 L 120 40 L 140 70 Z" />
+      <path d="M 100 20 L 180 60 L 180 140 L 100 190 L 20 140 L 20 60 Z" fill="none" stroke="#178dff" stroke-width="6"/>
+      <text x="100" y="110" text-anchor="middle" font-family="Arial Black" font-size="40" fill="#e0f2fe">MR</text>
+      <text x="100" y="150" text-anchor="middle" font-family="Arial Black" font-size="28" fill="#6ecbff">CRAFT</text>
+    </svg>
+    <span>MR CRAFT</span>
+  </div>
+  <nav id="nav">
+    <a href="#home">خانه</a>
+    <a href="#about">درباره من</a>
+    <a href="#video">ویدیوی ویژه</a>
+    <a href="#shop">فروشگاه</a>
+    <a href="#clan">کلن</a>
+    <a href="#top">برترین‌ها</a>
+    <a href="#social">شبکه‌ها</a>
+  </nav>
+  <button id="menuBtn">☰</button>
+</header>
+
+<!-- 🏠 صفحه اصلی -->
+<section id="home" class="hero">
+  <svg class="logo-container hero-logo-big" viewBox="0 0 200 200">
+    <path class="crown-glow" d="M 60 70 L 80 40 L 100 60 L 120 40 L 140 70 Z" />
+    <path d="M 100 20 L 180 60 L 180 140 L 100 190 L 20 140 L 20 60 Z" fill="none" stroke="#178dff" stroke-width="4" filter="drop-shadow(0 0 15px #178dff)"/>
+    <text x="100" y="105" text-anchor="middle" class="logo-text-top">MR</text>
+    <text x="100" y="140" text-anchor="middle" class="logo-text-bottom">CRAFT</text>
+  </svg>
+  
+  <h1>MR CRAFT</h1>
+  <p class="sub">Gaming • Content Creator • Community</p>
+  <div class="hero-btns">
+    <a class="btn" href="#about">شروع</a>
+    <a class="btn ghost" href="#social">شبکه‌های اجتماعی</a>
+  </div>
+</section>
+
+<!-- 👤 درباره من -->
+<section id="about">
+  <h2>👤 درباره من</h2>
+  <div class="card big">
+    <p>سفر من از حدود ۱۰ سالگی با ساخت ویدیوهای Minecraft شروع شد و امروز برای Minecraft، Free Fire، Dream League Soccer 2027 و eFootball محتوا تولید می‌کنم.</p>
+  </div>
+</section>
+
+<!-- 🎥 ویدیوی ویژه -->
+<section id="video">
+  <h2>🎥 ویدیوی ویژه</h2>
+  <div class="card big video-box">
+    <h3>مود موشک برای ماینکرافت بدراک</h3>
+    <p>برای تماشای این ویدیو، روی دکمه زیر کلیک کنید.</p>
+    <!-- دکمه هوشمند برای ویدیو -->
+    <button onclick="openLink('https://www.aparat.com/v/gmh2114')" class="btn" style="background:#ff3b30;">تماشا در آپارات</button>
+  </div>
+</section>
+
+<!-- 🛒 فروشگاه -->
+<section id="shop">
+  <h2>🛒 فروشگاه</h2>
+  <div class="grid">
+    <div class="card shop-card">
+      <h3>⚽ eFootball</h3>
+      <span class="soon-badge">به زودی...</span>
+    </div>
+    <div class="card shop-card">
+      <h3>🏆 Dream League 2027</h3>
+      <span class="soon-badge">به زودی...</span>
+    </div>
+    <div class="card shop-card">
+      <h3>🔥 Free Fire</h3>
+      <span class="soon-badge">به زودی...</span>
+    </div>
+    <div class="card shop-card">
+      <h3>🏰 Clash of Clans</h3>
+      <span class="soon-badge">به زودی...</span>
+    </div>
+  </div>
+</section>
+
+<!-- 🏆 کلن -->
+<section id="clan">
+  <h2>🏆 کلن Dream League 2027</h2>
+  <div class="card big">
+    <p>برای عضویت در کلن، شرایط زیر را داشته باشید:</p>
+    <ul>
+      <li>فعال بودن در بازی</li>
+      <li><strong>بالای ۱۵۰,۰۰۰ امتیاز در هر سیزن</strong></li>
+    </ul>
+    <a href="#support" class="btn">درخواست عضویت</a>
+  </div>
+</section>
+
+<!-- 🤝 واسطه‌گری -->
+<section id="broker">
+  <h2>🤝 واسطه‌گری روبیکا</h2>
+  <div class="card big">
+    <p>خدمات واسطه‌گری امن برای خرید و فروش اکانت و آیتم در روبیکا. برای شروع، به پشتیبانی پیام دهید.</p>
+    <button onclick="openLink('https://rubika.ir/MR_CRAFT_MMT')" class="btn">پیام در روبیکا</button>
+  </div>
+</section>
+
+<!-- 👑 افراد برتر -->
+<section id="top">
+  <h2>👑 افراد برتر کلن</h2>
+  <div class="grid">
+    <div class="card top1">
+      <div class="avatar">🥇</div>
+      <h3>نفر اول</h3>
+      <p>اسم بازیکن</p>
+    </div>
+    <div class="card top2">
+      <div class="avatar">🥈</div>
+      <h3>نفر دوم</h3>
+      <p>اسم بازیکن</p>
+    </div>
+    <div class="card top3">
+      <div class="avatar">🥉</div>
+      <h3>نفر سوم</h3>
+      <p>اسم بازیکن</p>
+    </div>
+  </div>
+</section>
+
+<!-- 🌐 شبکه‌های اجتماعی (دکمه‌های هوشمند) -->
+<section id="social">
+  <h2>🌐 شبکه‌های اجتماعی</h2>
+  <div class="grid">
+    <div class="card">
+      <button class="link-btn" onclick="openLink('https://rubika.ir/MR_CRAFT_MMT')">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="#178dff"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+        <h3>روبیکا</h3>
+      </button>
+    </div>
+    <div class="card">
+      <button class="link-btn" onclick="openLink('https://t.me/MR_CRAFT_MMT')">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="#2AABEE"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+        <h3>تلگرام</h3>
+      </button>
+    </div>
+    <div class="card">
+      <button class="link-btn" onclick="openLink('https://www.aparat.com/MohammdMahdiplayer/short-videos')">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="#E64A19"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
+        <h3>آپارات</h3>
+      </button>
+    </div>
+    <div class="card">
+      <button class="link-btn" onclick="openLink('https://youtube.com/@mr_craft_mmt?si=s3FE0RO-6mM567i1')">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="#FF0000"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
+        <h3>یوتیوب</h3>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 📞 پشتیبانی (دکمه‌های هوشمند) -->
+<section id="support">
+  <h2>📞 پشتیبانی</h2>
+  <div class="grid">
+    <div class="card">
+      <button class="link-btn" onclick="openLink('https://rubika.ir/@HaJ_MoHaMmAdMaHdI')">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="#178dff"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+        <h3>پیام در روبیکا</h3>
+        <p style="color:#9dc4e0; font-size:12px; margin-top:5px; direction:ltr;">@HaJ_MoHaMmAdMaHdI</p>
+      </button>
+    </div>
+    <div class="card">
+      <button class="link-btn" onclick="openLink('https://t.me/HAJ_MOHAMMADMAHDI')">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="#2AABEE"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+        <h3>پیام در تلگرام</h3>
+        <p style="color:#9dc4e0; font-size:12px; margin-top:5px; direction:ltr;">@HAJ_MOHAMMADMAHDI</p>
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>MR CRAFT © 2026 — ساخته‌شده با ❤️</p>
+</footer>
+
+<!-- ================= اسکریپت‌ها (JS) ================= -->
+<script>
+// تابع باز کردن لینک به صورت هوشمند (به زور باز می‌کند)
+function openLink(url) {
+  var win = window.open(url, '_blank');
+  if (win) {
+    win.focus();
+  } else {
+    // اگر مرورگر پاپ‌آپ را بلاک کرد، از این روش استفاده می‌کند
+    location.href = url;
+  }
+}
+
+// 🎬 لودینگ
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('loader').classList.add('hide'),2200);
+});
+
+// 📱 منوی موبایل
+const menuBtn=document.getElementById('menuBtn');
+const nav=document.getElementById('nav');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+// 🎵 موزیک
+const musicBtn=document.getElementById('musicBtn');
+const bgMusic=document.getElementById('bgMusic');
+musicBtn.addEventListener('click',()=>{
+  if(bgMusic.paused){
+    bgMusic.volume=0.3;
+    bgMusic.play().catch(()=>{});
+    musicBtn.classList.add('playing');
+    musicBtn.textContent='⏸';
+  }else{
+    bgMusic.pause();
+    musicBtn.classList.remove('playing');
+    musicBtn.textContent='🎵';
+  }
+});
+
+// ✨ اسکرول نرم برای لینک‌های داخلی
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+</script>
+</body>
+</html>
